@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Computer & Typing Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-2:#24355c;
+    --ink-soft:#5a6a8c;
+    --paper:#FAF6EE;
+    --paper-line:#E3DCC8;
+    --paper-line-strong:#cfc6a8;
+    --brass:#C8932B;
+    --brass-dark:#a8761c;
+    --forest:#2F6F4F;
+    --forest-bg:#e7f1ea;
+    --brick:#A6442C;
+    --brick-bg:#f5e7e2;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  h1,h2,h3,.font-display{font-family:'Zilla Slab',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- HEADER ---------- */
+  .topbar{
+    background:linear-gradient(135deg,var(--ink) 0%,#152142 100%);
+    color:var(--paper);
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    border-bottom:4px solid var(--brass);
+    box-shadow:0 2px 10px rgba(0,0,0,0.18);
+  }
+  .stamp{
+    width:62px;height:62px;flex:0 0 62px;
+    border-radius:50%;
+    border:3px double var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    font-family:'Zilla Slab',serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--brass);
+    letter-spacing:0.5px;
+    user-select:none;
+    box-shadow:0 2px 6px rgba(0,0,0,0.25) inset;
+  }
+  .stamp.small{
+    width:26px;height:26px;flex:0 0 26px;font-size:8px;border-width:2px;
+  }
+  .academy-info h1{
+    margin:0 0 4px 0;
+    font-size:22px;
+    font-weight:700;
+    line-height:1.15;
+  }
+  .academy-info .sub{
+    font-size:13px;
+    color:#cdd6e8;
+  }
+  .contact-block{
+    margin-left:auto;
+    text-align:right;
+    font-size:13px;
+    color:#dde4f0;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:6px;
+  }
+  .whatsapp-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#dde4f0;
+    text-decoration:none;
+    font-weight:600;
+    transition:opacity .15s ease;
+  }
+  .whatsapp-link:hover{opacity:0.82;text-decoration:underline;}
+  .whatsapp-icon{width:18px;height:18px;flex:0 0 18px;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.25));}
+  .admin-toggle{
+    margin-left:14px;
+  }
+  .btn{
+    border:none;
+    border-radius:7px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    transition:filter .15s ease;
+  }
+  .btn:hover{filter:brightness(0.94);transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn-brass{background:var(--brass);color:#1f1303;}
+  .btn-ink{background:var(--ink-2);color:var(--paper);}
+  .btn-outline{background:transparent;border:1.5px solid currentColor;color:inherit;}
+  .btn-forest{background:var(--forest);color:#fff;}
+  .btn-brick{background:var(--brick);color:#fff;}
+  .btn-ghost{background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.4);}
+  .btn-sm{padding:5px 10px;font-size:12px;}
+
+  /* ---------- SEARCH BAR ---------- */
+  .searchbar{
+    background:#fff;
+    border-bottom:1px solid var(--paper-line-strong);
+    padding:14px 24px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    box-shadow:0 2px 6px rgba(27,42,74,0.06);
+  }
+  .searchbar input[type=text]{
+    flex:1;
+    min-width:200px;
+    padding:10px 14px;
+    border:1.5px solid var(--paper-line-strong);
+    border-radius:7px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+  }
+  .searchbar input[type=text]:focus{outline:2px solid var(--brass);border-color:var(--brass);}
+  .searchbar .hint{font-size:12px;color:var(--ink-soft);}
+
+  /* ---------- LAYOUT ---------- */
+  .app-body{display:flex;min-height:calc(100vh - 140px);}
+  .sidebar{
+    width:236px;
+    flex:0 0 236px;
+    background:var(--ink-2);
+    color:#dde4f0;
+    padding:16px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .sidebar h3{
+    margin:0;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:#9fb0d6;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+  }
+  .batch-jump{
+    display:flex;gap:6px;
+  }
+  .batch-jump input{
+    width:70px;
+    padding:6px 8px;
+    border-radius:6px;
+    border:1px solid #3c4d77;
+    background:#1f2e52;
+    color:#fff;
+    font-size:13px;
+  }
+  .batch-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;
+    max-height:340px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .batch-cell{
+    background:#1f2e52;
+    border:1px solid #344a78;
+    border-radius:6px;
+    color:#cdd6ee;
+    font-size:12px;
+    font-family:'IBM Plex Mono',monospace;
+    text-align:center;
+    padding:6px 0;
+    cursor:pointer;
+  }
+  .batch-cell:hover{background:#2c3f6b;}
+  .batch-cell.active{
+    background:var(--brass);
+    color:#1f1303;
+    font-weight:700;
+    border-color:var(--brass);
+  }
+
+  /* ---------- BATCH LIST WITH TERM SELECT (sidebar) ---------- */
+  .batch-list{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    max-height:360px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .batch-row{
+    display:flex;
+    align-items:stretch;
+    gap:4px;
+    background:#1f2e52;
+    border:1px solid #344a78;
+    border-radius:6px;
+    padding:4px;
+  }
+  .batch-row .batch-num{
+    flex:0 0 30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+    color:#cdd6ee;
+    cursor:pointer;
+    border-radius:5px;
+  }
+  .batch-row .batch-num:hover{background:#2c3f6b;}
+  .batch-row .batch-num.active{background:var(--brass);color:#1f1303;}
+  .term-mini-btn{
+    flex:1;
+    border:1px solid #3c4d77;
+    background:#25355e;
+    color:#aebbdd;
+    font-size:10px;
+    line-height:1.15;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    border-radius:5px;
+    padding:5px 2px;
+    cursor:pointer;
+    text-align:center;
+  }
+  .term-mini-btn:hover{background:#2c3f6b;color:#fff;}
+  .term-mini-btn.active{background:var(--brass);color:#1f1303;border-color:var(--brass);}
+
+  /* ---------- CERTIFICATES BATCH CHOOSER WITH TERM SELECT ---------- */
+  .cert-batch-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+    max-width:900px;
+  }
+  .cert-batch-card{
+    background:#fff;
+    border:1.5px solid var(--paper-line-strong);
+    border-radius:8px;
+    padding:10px;
+    box-shadow:0 1px 3px rgba(27,42,74,0.06);
+  }
+  .cert-batch-card .cb-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    color:var(--ink);
+    text-align:center;
+    margin-bottom:6px;
+    cursor:pointer;
+  }
+  .cert-batch-card .cb-title:hover{color:var(--brass-dark);}
+  .cert-batch-card .cb-terms{display:flex;gap:6px;}
+  .cert-term-btn{
+    flex:1;
+    border:1px solid var(--paper-line-strong);
+    background:var(--paper);
+    color:var(--ink-soft);
+    font-size:10.5px;
+    font-weight:600;
+    border-radius:5px;
+    padding:5px 2px;
+    cursor:pointer;
+    text-align:center;
+  }
+  .cert-term-btn:hover{background:#f1eee2;}
+
+  /* ---------- TERM FILTER BAR (batch / cert batch panel) ---------- */
+  .term-filter-bar{
+    display:flex;
+    gap:6px;
+    align-items:center;
+    margin-left:auto;
+  }
+  .term-filter-btn{
+    border:1.5px solid var(--paper-line-strong);
+    background:#fff;
+    color:var(--ink-soft);
+    font-size:12px;
+    font-weight:600;
+    border-radius:99px;
+    padding:6px 13px;
+    cursor:pointer;
+  }
+  .term-filter-btn:hover{background:#f1eee2;}
+  .term-filter-btn.active{background:var(--brass);color:#1f1303;border-color:var(--brass);}
+
+  .nav-item{
+    background:#1f2e52;
+    border:1px solid #344a78;
+    border-radius:7px;
+    color:#e7ecf7;
+    padding:10px 12px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+    text-align:left;
+  }
+  .nav-item:hover{background:#2c3f6b;}
+  .nav-item.active{background:var(--brass);color:#1f1303;border-color:var(--brass);}
+  .logout-row{margin-top:auto;}
+
+  .main{
+    flex:1;
+    padding:24px;
+    overflow-x:auto;
+  }
+  .panel-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .principal-banner{
+    font-family:'Zilla Slab',serif;
+    font-weight:700;
+    font-size:15.5px;
+    color:var(--ink);
+    text-align:right;
+    letter-spacing:0.3px;
+    padding:9px 16px;
+    margin-bottom:12px;
+    background:#fff;
+    border:1.5px solid var(--brass);
+    border-radius:8px;
+    box-shadow:0 1px 4px rgba(27,42,74,0.08);
+  }
+  .pay-toggle{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .pay-btn{
+    border:1.5px solid var(--paper-line-strong);
+    background:#fff;
+    color:var(--ink-soft);
+    font-size:12px;
+    font-weight:700;
+    padding:6px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  .pay-btn:hover{background:#f1eee2;}
+  .pay-btn.active{background:var(--forest);color:#fff;border-color:var(--forest);}
+  .pay-easypaisa-wrap{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+  .proof-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    border:1.5px dashed var(--brass);
+    background:#fffdf6;
+    color:var(--brass-dark);
+    font-size:11px;
+    font-weight:700;
+    padding:5px 9px;
+    border-radius:7px;
+    cursor:pointer;
+  }
+  .proof-btn:hover{background:#fbf3df;}
+  .proof-btn.has-proof{border-style:solid;border-color:var(--forest);color:var(--forest);background:var(--forest-bg);}
+  .proof-view{margin-top:5px;}
+  .proof-view a{font-size:11.5px;color:var(--ink-2);font-weight:600;cursor:pointer;}
+  .proof-modal-img{max-width:90vw;max-height:80vh;display:block;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.35);}
+  .panel-header h2{margin:0;font-size:20px;}
+  .panel-header input[type=date]{
+    padding:7px 10px;
+    border:1.5px solid var(--paper-line-strong);
+    border-radius:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+  .label-tag{font-size:12px;color:var(--ink-soft);font-weight:600;}
+
+  table.ledger{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 1px 0 var(--paper-line-strong);
+  }
+  table.ledger thead th{
+    background:var(--ink);
+    color:var(--paper);
+    text-align:left;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    padding:10px 12px;
+    white-space:nowrap;
+  }
+  table.ledger tbody td{
+    border-bottom:1px solid var(--paper-line);
+    padding:10px 12px;
+    font-size:13.5px;
+    vertical-align:top;
+  }
+  table.ledger tbody tr:hover{background:#fffdf6;}
+  .name-input, .text-input{
+    width:100%;
+    border:1px solid transparent;
+    background:transparent;
+    font-size:13.5px;
+    font-family:'Inter',sans-serif;
+    padding:4px 6px;
+    border-radius:5px;
+  }
+  .name-input:focus,.text-input:focus{border-color:var(--paper-line-strong);background:#fffef9;outline:none;}
+  .fee-cell{min-width:170px;}
+  .fee-cell input.amount{
+    width:100%;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    padding:5px 7px;
+    border:1px solid var(--paper-line-strong);
+    border-radius:5px;
+    margin-bottom:4px;
+  }
+  .fee-cell input[type=date]{
+    width:100%;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:4px 6px;
+    border:1px solid var(--paper-line-strong);
+    border-radius:5px;
+    color:var(--ink-soft);
+  }
+  .fee-total{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+    color:var(--forest);
+    margin-top:3px;
+  }
+  .status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 10px;
+    border-radius:99px;
+    font-size:11.5px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .status-1{background:var(--brick-bg);color:var(--brick);}
+  .status-2{background:var(--forest-bg);color:var(--forest);}
+  .promote-btn{margin-top:6px;display:block;}
+  .received-btn{
+    border:1.5px solid var(--paper-line-strong);
+    background:#fff;
+    color:var(--ink-soft);
+    border-radius:7px;
+    padding:6px 10px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .received-btn.done{
+    background:var(--forest-bg);
+    color:var(--forest);
+    border-color:var(--forest);
+  }
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap;}
+
+  .empty-state{
+    background:#fff;
+    border:1.5px dashed var(--paper-line-strong);
+    border-radius:var(--radius);
+    padding:40px 20px;
+    text-align:center;
+    color:var(--ink-soft);
+  }
+
+  .result-card{
+    background:#fff;
+    border:1px solid var(--paper-line-strong);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    margin-bottom:14px;
+    max-width:560px;
+  }
+  .result-card h3{margin:0 0 2px 0;font-size:17px;}
+  .result-card .meta{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;}
+  .result-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .result-grid .item{font-size:12.5px;}
+  .result-grid .item .k{color:var(--ink-soft);display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px;}
+  .result-grid .item .v{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .doc-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .doc-chip{
+    font-size:11.5px;
+    padding:5px 9px;
+    border-radius:99px;
+    font-weight:600;
+  }
+  .doc-chip.yes{background:var(--forest-bg);color:var(--forest);}
+  .doc-chip.no{background:#f1eee2;color:var(--ink-soft);}
+
+  /* ---------- LOGIN MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(27,42,74,0.55);
+    display:flex;align-items:center;justify-content:center;
+    z-index:50;
+    padding:16px;
+  }
+  .login-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:28px 26px;
+    width:100%;
+    max-width:340px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  }
+  .login-card h3{margin-top:0;}
+  .login-card input{
+    width:100%;
+    padding:10px 12px;
+    border:1.5px solid var(--paper-line-strong);
+    border-radius:7px;
+    font-size:14px;
+    margin-bottom:12px;
+  }
+  .login-error{color:var(--brick);font-size:12.5px;margin:-4px 0 10px 0;}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;}
+
+  .toast{
+    position:fixed;
+    bottom:20px;right:20px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:10px 16px;
+    border-radius:7px;
+    font-size:13px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    z-index:60;
+    border-left:4px solid var(--brass);
+  }
+
+  .welcome{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:32px 26px;
+    max-width:520px;
+    border:1px solid var(--paper-line-strong);
+  }
+  .welcome h2{margin-top:0;}
+  .welcome p{color:var(--ink-soft);font-size:14px;line-height:1.6;}
+
+  @media (max-width:820px){
+    .app-body{flex-direction:column;}
+    .sidebar{width:100%;flex:none;}
+    .batch-grid{grid-template-columns:repeat(8,1fr);max-height:none;}
+    .batch-list{max-height:280px;}
+    .contact-block{margin-left:0;text-align:left;align-items:flex-start;}
+    .result-grid{grid-template-columns:1fr 1fr;}
+    .term-filter-bar{margin-left:0;width:100%;}
+  }
+  :focus-visible{outline:2px solid var(--brass);outline-offset:1px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="stamp">GCTA</div>
+  <div class="academy-info">
+    <h1>Golden Computer &amp; Typing Academy</h1>
+    <div class="sub">Torka Bazar, Surrani (Near Allama Iqbal School)</div>
+  </div>
+  <div class="contact-block">
+    <div>📞 0334-5834034</div>
+    <a class="whatsapp-link" href="https://wa.me/923306303049" target="_blank" rel="noopener">
+      <svg class="whatsapp-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="16" r="16" fill="#25D366"/>
+        <path fill="#fff" d="M23.47 8.52A9.6 9.6 0 0 0 16.06 5.5c-5.3 0-9.62 4.31-9.62 9.62 0 1.7.45 3.35 1.29 4.8L6.4 25.5l5.72-1.5a9.6 9.6 0 0 0 4.94 1.35h.01c5.3 0 9.62-4.31 9.62-9.62a9.57 9.57 0 0 0-2.82-6.81Zm-7.41 14.8h-.01a7.99 7.99 0 0 1-4.08-1.12l-.29-.17-3.4.89.91-3.31-.19-.34a7.95 7.95 0 0 1-1.22-4.25c0-4.4 3.58-7.98 7.99-7.98 2.14 0 4.14.83 5.65 2.35a7.93 7.93 0 0 1 2.34 5.64c0 4.4-3.59 7.99-7.7 7.99Zm4.38-5.98c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
+      </svg>
+      <span>0330-6303049</span>
+    </a>
+    <div id="modeLabel" style="color:#a9c9b0;font-weight:600;"></div>
+  </div>
+  <div class="admin-toggle" id="adminToggleSlot"></div>
+</div>
+
+<div class="searchbar">
+  <input type="text" id="searchInput" placeholder="Search student by name or father's name..." onkeydown="if(event.key==='Enter')doSearch()">
+  <button class="btn btn-brass" onclick="doSearch()">Search</button>
+  <span class="hint" id="searchHint"></span>
+</div>
+
+<div class="app-body" id="appBody"></div>
+
+<div id="modalSlot"></div>
+<div id="toastSlot"></div>
+
+<script>
+/* ======================= STATE ======================= */
+const ADMIN_PASSWORD = "surrani123"; // academy owner can ask Claude to change this
+const STORAGE_KEY = "academy-data";
+
+let academyData = { batches: {} };
+let isAdmin = false;
+let view = "welcome"; // welcome | search | batch | certificates
+let currentBatch = null;
+let currentTermFilter = null; // null (all) | '1st' | '2nd'
+let lastSearchResults = null;
+let dataLoaded = false;
+
+/* ======================= STORAGE ======================= */
+async function loadData(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, true);
+    if(res && res.value){
+      academyData = JSON.parse(res.value);
+    }
+  }catch(e){
+    academyData = { batches: {} };
+  }
+  dataLoaded = true;
+}
+
+async function saveData(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(academyData), true);
+  }catch(e){
+    showToast("Could not save — please try again.");
+  }
+}
+
+/* ======================= HELPERS ======================= */
+function sumPlus(str){
+  if(!str) return 0;
+  return str.split('+').map(s=>parseFloat(s.trim())).filter(n=>!isNaN(n)).reduce((a,b)=>a+b,0);
+}
+function escapeHtml(str){
+  if(str===undefined||str===null) return "";
+  return String(str).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+function getBatch(num){
+  if(!academyData.batches[num]){
+    academyData.batches[num] = { date:"", sem1Date:"", sem2Date:"", students:[] };
+  }
+  return academyData.batches[num];
+}
+function newStudentId(){
+  return 's' + Date.now() + Math.floor(Math.random()*1000);
+}
+function showToast(msg){
+  const slot = document.getElementById('toastSlot');
+  slot.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+  setTimeout(()=>{ slot.innerHTML=""; }, 2200);
+}
+
+/* ======================= RENDER: SHELL ======================= */
+function renderShell(){
+  document.getElementById('modeLabel').textContent = isAdmin ? "Admin Mode" : "Student Search";
+  const slot = document.getElementById('adminToggleSlot');
+  slot.innerHTML = isAdmin
+    ? `<button class="btn btn-ghost" onclick="logout()">Log out</button>`
+    : `<button class="btn btn-ghost" onclick="openLogin()">Admin Login</button>`;
+  renderBody();
+}
+
+function renderBody(){
+  const body = document.getElementById('appBody');
+  let sidebarHtml = "";
+  if(isAdmin){
+    sidebarHtml = `
+      <div class="sidebar">
+        <h3>Records</h3>
+        <button class="nav-item ${(view==='certificates'||view==='certBatch')?'active':''}" onclick="openCertificates()">📜 Certificates &amp; DMC</button>
+        <h3 style="margin-top:6px;">Batches</h3>
+        <div class="batch-jump">
+          <input type="number" id="jumpInput" min="1" max="200" placeholder="#">
+          <button class="btn btn-sm btn-brass" onclick="jumpToBatch()">Go</button>
+        </div>
+        <div class="batch-list">${renderBatchGrid()}</div>
+        <div class="logout-row"></div>
+      </div>
+    `;
+  }
+  body.innerHTML = sidebarHtml + `<div class="main" id="mainPanel"></div>`;
+  renderMain();
+}
+
+function renderBatchGrid(){
+  let html = "";
+  for(let i=1;i<=200;i++){
+    const inThisBatch = (view==='batch' && currentBatch===i);
+    const numActive = inThisBatch ? 'active' : '';
+    const t1Active = (inThisBatch && currentTermFilter==='1st') ? 'active' : '';
+    const t2Active = (inThisBatch && currentTermFilter==='2nd') ? 'active' : '';
+    html += `
+      <div class="batch-row">
+        <div class="batch-num ${numActive}" onclick="openBatch(${i})" title="Open Batch ${i} (all)">${i}</div>
+        <button class="term-mini-btn ${t1Active}" onclick="openBatch(${i},'1st')">1st Term</button>
+        <button class="term-mini-btn ${t2Active}" onclick="openBatch(${i},'2nd')">2nd Term</button>
+      </div>
+    `;
+  }
+  return html;
+}
+
+/* ======================= RENDER: MAIN PANEL ======================= */
+function renderMain(){
+  const main = document.getElementById('mainPanel');
+  if(!main) return;
+
+  if(view === "welcome"){
+    main.innerHTML = `
+      <div class="welcome">
+        <h2>Find your record</h2>
+        <p>Type your full name (or your father's name) in the search bar above and press <strong>Search</strong> to view your admission fee, semester fee, term status, and whether your DMC or certificate is ready for collection.</p>
+      </div>
+    `;
+    return;
+  }
+
+  if(view === "search"){
+    renderSearchResults();
+    return;
+  }
+
+  if(view === "batch" && isAdmin){
+    renderBatchTable();
+    return;
+  }
+
+  if(view === "certificates" && isAdmin){
+    renderCertificatesTable();
+    return;
+  }
+
+  if(view === "certBatch" && isAdmin){
+    renderCertificatesBatchTable();
+    return;
+  }
+
+  main.innerHTML = `<div class="welcome"><h2>Find your record</h2><p>Use the search bar above.</p></div>`;
+}
+
+function renderSearchResults(){
+  const main = document.getElementById('mainPanel');
+  const q = (lastSearchResults && lastSearchResults.query) || "";
+  const results = (lastSearchResults && lastSearchResults.items) || [];
+  document.getElementById('searchHint').textContent = results.length ? `${results.length} result(s)` : (q ? "No matches found" : "");
+
+  if(!results.length){
+    main.innerHTML = `<div class="empty-state">No student found matching "${escapeHtml(q)}". Check the spelling and try again.</div>`;
+    return;
+  }
+
+  main.innerHTML = results.map(r=>{
+    const s = r.student;
+    const admTotal = sumPlus(s.admissionFee);
+    const s1Total = sumPlus(s.sem1Fee);
+    const s2Total = sumPlus(s.sem2Fee);
+    const paid = admTotal + s1Total + s2Total;
+    const totalFee = parseFloat(s.totalFee);
+    const hasTotal = !isNaN(totalFee) && s.totalFee !== "";
+    const due = hasTotal ? (totalFee - paid) : null;
+    const dueHtml = hasTotal
+      ? (due > 0
+          ? `<div class="item"><span class="k">Due Fee</span><span class="v" style="color:var(--brick);">Rs ${due}</span></div>`
+          : `<div class="item"><span class="k">Due Fee</span><span class="v" style="color:var(--forest);">Fully Paid</span></div>`)
+      : "";
+    const statusClass = s.status === '2nd' ? 'status-2' : 'status-1';
+    const statusText = s.status === '2nd' ? 'Enrolled in 2nd Term' : 'Enrolled in 1st Term';
+    const adminJump = isAdmin ? `<button class="btn btn-sm btn-ink" style="margin-top:10px;" onclick="openBatch(${r.batch})">Open Batch ${r.batch} →</button>` : "";
+    return `
+      <div class="result-card">
+        <h3>${escapeHtml(s.name)}</h3>
+        <div class="meta">Father's Name: ${escapeHtml(s.fatherName||'—')} &nbsp;•&nbsp; Batch ${r.batch}</div>
+        <span class="status-pill ${statusClass}">${statusText}</span>
+        <div class="result-grid" style="margin-top:12px;">
+          <div class="item"><span class="k">Admission Fee</span><span class="v">Rs ${admTotal} ${s.admissionDate?('· '+s.admissionDate):''}</span></div>
+          <div class="item"><span class="k">1st Sem Fee</span><span class="v">Rs ${s1Total} ${s.sem1Date?('· '+s.sem1Date):''}</span></div>
+          <div class="item"><span class="k">2nd Sem Fee</span><span class="v">Rs ${s2Total} ${s.sem2Date?('· '+s.sem2Date):''}</span></div>
+          ${dueHtml}
+        </div>
+        <div class="doc-row">
+          <span class="doc-chip ${s.dmc1Received?'yes':'no'}">1st Sem DMC ${s.dmc1Received?('✓ received'+(s.dmc1Date?(' · '+s.dmc1Date):'')):'pending'}</span>
+          <span class="doc-chip ${s.dmc2Received?'yes':'no'}">2nd Sem DMC ${s.dmc2Received?('✓ received'+(s.dmc2Date?(' · '+s.dmc2Date):'')):'pending'}</span>
+          <span class="doc-chip ${s.certificateReceived?'yes':'no'}">Certificate ${s.certificateReceived?('✓ received'+(s.certificateDate?(' · '+s.certificateDate):'')):'pending'}</span>
+        </div>
+        ${adminJump}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderBatchTable(){
+  const main = document.getElementById('mainPanel');
+  const batch = getBatch(currentBatch);
+  const filterActive = currentTermFilter === '1st' || currentTermFilter === '2nd';
+  const shownStudents = filterActive ? batch.students.filter(s => (s.status||'1st') === currentTermFilter) : batch.students;
+  const rows = shownStudents.map(s => studentRow(s)).join("");
+  const heading = filterActive ? `Batch ${currentBatch} — ${currentTermFilter==='1st'?'1st Term':'2nd Term'}` : `Batch ${currentBatch}`;
+
+  main.innerHTML = `
+    <div class="principal-banner">Fee Received by Principal Usman</div>
+    <div class="panel-header">
+      <h2>${heading}</h2>
+      <span class="label-tag">1st Sem Date:</span>
+      <input type="date" value="${escapeHtml(batch.sem1Date||'')}" onchange="updateBatchField('sem1Date',this.value)">
+      <span class="label-tag">2nd Sem Date:</span>
+      <input type="date" value="${escapeHtml(batch.sem2Date||'')}" onchange="updateBatchField('sem2Date',this.value)">
+      <button class="btn btn-brass" onclick="addStudent()">+ Add Student</button>
+      <div class="term-filter-bar">
+        <button class="term-filter-btn ${!filterActive?'active':''}" onclick="setBatchTermFilter(null)">All</button>
+        <button class="term-filter-btn ${currentTermFilter==='1st'?'active':''}" onclick="setBatchTermFilter('1st')">1st Term</button>
+        <button class="term-filter-btn ${currentTermFilter==='2nd'?'active':''}" onclick="setBatchTermFilter('2nd')">2nd Term</button>
+      </div>
+    </div>
+    ${shownStudents.length ? `
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>F. Name</th>
+          <th>Admission Fee</th>
+          <th>1st Sem Fee</th>
+          <th>2nd Sem Fee</th>
+          <th>Due Fee</th>
+          <th>Payment</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>` : `<div class="empty-state">${filterActive ? `No students in Batch ${currentBatch} for ${currentTermFilter==='1st'?'1st Term':'2nd Term'} yet.` : `No students yet in Batch ${currentBatch}. Click "+ Add Student" to begin.`}</div>`}
+  `;
+}
+
+function studentRow(s){
+  const method = s.paymentMethod === 'easypaisa' ? 'easypaisa' : 'cash';
+  const hasProof = !!s.easypaisaProof;
+  const proofBtnLabel = hasProof ? '📎 Proof ✓' : '📎 Proof';
+
+  return `
+    <tr>
+      <td><input class="name-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}','name',this.value)"></td>
+      <td><input class="name-input" value="${escapeHtml(s.fatherName)}" onchange="updateStudentField('${s.id}','fatherName',this.value)"></td>
+      <td class="fee-cell">${feeInputs(s,'admission')}</td>
+      <td class="fee-cell">${feeInputs(s,'sem1')}</td>
+      <td class="fee-cell">${feeInputs(s,'sem2')}</td>
+      <td class="fee-cell">${dueFeeCell(s)}</td>
+      <td>
+        <div class="pay-toggle">
+          <button class="pay-btn ${method==='cash'?'active':''}" onclick="setPaymentMethod('${s.id}','cash')">Cash</button>
+          <span class="pay-easypaisa-wrap">
+            <button class="pay-btn ${method==='easypaisa'?'active':''}" onclick="setPaymentMethod('${s.id}','easypaisa')">Easypaisa</button>
+            <label class="proof-btn ${hasProof?'has-proof':''}" title="${hasProof?'View / replace Easypaisa proof':'Attach Easypaisa screenshot proof from gallery'}">
+              ${proofBtnLabel}
+              <input type="file" accept="image/*" style="display:none" onchange="attachProof('${s.id}', this)">
+            </label>
+          </span>
+        </div>
+        ${hasProof ? `<div class="proof-view"><a onclick="viewProof('${s.id}')">View proof screenshot</a></div>` : ''}
+      </td>
+      <td class="row-actions">
+        <button class="btn btn-sm btn-brick" onclick="deleteStudent('${s.id}')">Delete</button>
+      </td>
+    </tr>
+  `;
+}
+
+function feeInputs(s, key){
+  const feeField = key+'Fee';
+  const dateField = key==='admission' ? 'admissionDate' : (key+'Date');
+  const total = sumPlus(s[feeField]);
+  return `
+    <input class="amount" placeholder="e.g. 1000+2000" value="${escapeHtml(s[feeField])}" onchange="updateStudentField('${s.id}','${feeField}',this.value)">
+    <input type="date" value="${escapeHtml(s[dateField]||'')}" onchange="updateStudentField('${s.id}','${dateField}',this.value)">
+    <div class="fee-total">Total: Rs ${total}</div>
+  `;
+}
+
+function dueFeeCell(s){
+  const paid = sumPlus(s.admissionFee) + sumPlus(s.sem1Fee) + sumPlus(s.sem2Fee);
+  const totalFee = parseFloat(s.totalFee);
+  const hasTotal = !isNaN(totalFee) && s.totalFee !== "";
+  const due = hasTotal ? (totalFee - paid) : null;
+  const dueDisplay = !hasTotal
+    ? `<div class="fee-total" style="color:var(--ink-soft);">Set total fee →</div>`
+    : due > 0
+      ? `<div class="fee-total" style="color:var(--brick);">Due: Rs ${due}</div>`
+      : `<div class="fee-total" style="color:var(--forest);">Fully Paid${due<0?(' (extra Rs '+(-due)+')'):''}</div>`;
+  return `
+    <input class="amount" placeholder="Total course fee" value="${escapeHtml(s.totalFee)}" onchange="updateStudentField('${s.id}','totalFee',this.value)">
+    ${dueDisplay}
+  `;
+}
+
+function renderCertificatesTable(){
+  const main = document.getElementById('mainPanel');
+  let cards = "";
+  for(let i=1;i<=200;i++){
+    cards += `
+      <div class="cert-batch-card">
+        <div class="cb-title" onclick="openCertificatesBatch(${i})" title="Open Batch ${i} (all)">Batch ${i}</div>
+        <div class="cb-terms">
+          <button class="cert-term-btn" onclick="openCertificatesBatch(${i},'1st')">1st Term</button>
+          <button class="cert-term-btn" onclick="openCertificatesBatch(${i},'2nd')">2nd Term</button>
+        </div>
+      </div>
+    `;
+  }
+  main.innerHTML = `
+    <div class="panel-header">
+      <h2>Certificates &amp; DMC — choose a batch</h2>
+    </div>
+    <div class="cert-batch-grid">${cards}</div>
+  `;
+}
+
+function renderCertificatesBatchTable(){
+  const main = document.getElementById('mainPanel');
+  const batch = getBatch(currentBatch);
+  const filterActive = currentTermFilter === '1st' || currentTermFilter === '2nd';
+  const shownStudents = filterActive ? batch.students.filter(s => (s.status||'1st') === currentTermFilter) : batch.students;
+  const heading = filterActive ? `Certificates &amp; DMC — Batch ${currentBatch} — ${currentTermFilter==='1st'?'1st Term':'2nd Term'}` : `Certificates &amp; DMC — Batch ${currentBatch}`;
+  const rows = shownStudents.map(s => `
+    <tr>
+      <td><input class="name-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}','name',this.value)"></td>
+      <td><input class="name-input" value="${escapeHtml(s.fatherName)}" onchange="updateStudentField('${s.id}','fatherName',this.value)"></td>
+      <td class="fee-cell">${docCell(s,'dmc1Received','dmc1Date')}</td>
+      <td class="fee-cell">${docCell(s,'dmc2Received','dmc2Date')}</td>
+      <td class="fee-cell">${docCell(s,'certificateReceived','certificateDate')}</td>
+    </tr>
+  `).join("");
+
+  main.innerHTML = `
+    <div class="principal-banner">Received from Principal</div>
+    <div class="panel-header">
+      <h2>${heading}</h2>
+      <button class="btn btn-outline" onclick="openCertificates()">← Back to batch list</button>
+      <button class="btn btn-brass" onclick="addStudent()">+ Add Student</button>
+      <div class="term-filter-bar">
+        <button class="term-filter-btn ${!filterActive?'active':''}" onclick="setBatchTermFilter(null)">All</button>
+        <button class="term-filter-btn ${currentTermFilter==='1st'?'active':''}" onclick="setBatchTermFilter('1st')">1st Term</button>
+        <button class="term-filter-btn ${currentTermFilter==='2nd'?'active':''}" onclick="setBatchTermFilter('2nd')">2nd Term</button>
+      </div>
+    </div>
+    ${shownStudents.length ? `
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>F. Name</th>
+          <th>1st Sem DMC</th>
+          <th>2nd Sem DMC</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>` : `<div class="empty-state">${filterActive ? `No students in Batch ${currentBatch} for ${currentTermFilter==='1st'?'1st Term':'2nd Term'} yet.` : `No students in Batch ${currentBatch} yet. Click "+ Add Student" to begin.`}</div>`}
+  `;
+}
+
+function docCell(s, field, dateField){
+  const btn = s[field]
+    ? `<button class="received-btn done" onclick="toggleDoc('${s.id}','${field}','${dateField}')">✓ Received by Student</button>`
+    : `<button class="received-btn" onclick="toggleDoc('${s.id}','${field}','${dateField}')">Mark Received</button>`;
+  return `
+    ${btn}
+    <input type="date" value="${escapeHtml(s[dateField]||'')}" onchange="updateStudentField('${s.id}','${dateField}',this.value)" style="margin-top:6px;width:100%;font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:4px 6px;border:1px solid var(--paper-line-strong);border-radius:5px;color:var(--ink-soft);">
+  `;
+}
+
+/* ======================= ACTIONS ======================= */
+function openBatch(num, term){
+  if(!isAdmin) return;
+  currentBatch = num;
+  currentTermFilter = (term==='1st' || term==='2nd') ? term : null;
+  view = 'batch';
+  renderBody();
+}
+function setBatchTermFilter(term){
+  currentTermFilter = (term==='1st' || term==='2nd') ? term : null;
+  if(view === 'batch') renderBatchTable();
+  else if(view === 'certBatch') renderCertificatesBatchTable();
+}
+function jumpToBatch(){
+  const v = parseInt(document.getElementById('jumpInput').value, 10);
+  if(v>=1 && v<=200) openBatch(v);
+}
+function openCertificates(){
+  if(!isAdmin) return;
+  view = 'certificates';
+  currentBatch = null;
+  currentTermFilter = null;
+  renderBody();
+}
+function openCertificatesBatch(num, term){
+  currentBatch = num;
+  currentTermFilter = (term==='1st' || term==='2nd') ? term : null;
+  view = 'certBatch';
+  renderBody();
+}
+
+function updateBatchField(field, val){
+  getBatch(currentBatch)[field] = val;
+  saveData();
+}
+
+async function addStudent(){
+  const batch = getBatch(currentBatch);
+  const defaultStatus = (currentTermFilter==='1st' || currentTermFilter==='2nd') ? currentTermFilter : "1st";
+  batch.students.push({
+    id:newStudentId(), name:"New Student", fatherName:"",
+    admissionFee:"", admissionDate:"",
+    sem1Fee:"", sem1Date:"",
+    sem2Fee:"", sem2Date:"",
+    totalFee:"",
+    status:defaultStatus,
+    paymentMethod:"cash", easypaisaProof:"",
+    dmc1Received:false, dmc1Date:"",
+    dmc2Received:false, dmc2Date:"",
+    certificateReceived:false, certificateDate:""
+  });
+  await saveData();
+  if(view === 'certBatch') renderCertificatesBatchTable();
+  else renderBatchTable();
+}
+
+function findStudentInCurrentBatch(id){
+  const batch = getBatch(currentBatch);
+  return batch.students.find(s=>s.id===id);
+}
+
+async function updateStudentField(id, field, value){
+  const s = findStudentInCurrentBatch(id);
+  if(!s) return;
+  s[field] = value;
+  await saveData();
+  if(view === 'certBatch') renderCertificatesBatchTable();
+  else renderBatchTable();
+}
+
+async function setPaymentMethod(id, method){
+  const s = findStudentInCurrentBatch(id);
+  if(!s) return;
+  s.paymentMethod = method;
+  await saveData();
+  renderBatchTable();
+}
+
+async function attachProof(id, inputEl){
+  const file = inputEl.files && inputEl.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async function(){
+    const s = findStudentInCurrentBatch(id);
+    if(!s) return;
+    s.easypaisaProof = reader.result;
+    s.paymentMethod = 'easypaisa';
+    await saveData();
+    renderBatchTable();
+    showToast("Easypaisa proof attached");
+  };
+  reader.onerror = function(){
+    showToast("Could not read image — please try again.");
+  };
+  reader.readAsDataURL(file);
+}
+
+function viewProof(id){
+  const s = findStudentInCurrentBatch(id);
+  if(!s || !s.easypaisaProof) return;
+  document.getElementById('modalSlot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this) closeProof()">
+      <div>
+        <img class="proof-modal-img" src="${s.easypaisaProof}" alt="Easypaisa proof">
+        <div class="modal-actions" style="margin-top:10px;justify-content:center;">
+          <button class="btn btn-outline" style="color:#fff;" onclick="closeProof()">Close</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function closeProof(){ document.getElementById('modalSlot').innerHTML = ""; }
+
+async function deleteStudent(id){
+  const batch = getBatch(currentBatch);
+  batch.students = batch.students.filter(s=>s.id!==id);
+  await saveData();
+  renderBatchTable();
+}
+
+async function toggleDoc(id, field, dateField){
+  const batch = getBatch(currentBatch);
+  const s = batch.students.find(x=>x.id===id);
+  if(!s) return;
+  s[field] = !s[field];
+  if(s[field] && !s[dateField]){
+    s[dateField] = new Date().toISOString().slice(0,10);
+  }
+  await saveData();
+  renderCertificatesBatchTable();
+}
+
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){ view='welcome'; document.getElementById('searchHint').textContent=''; renderBody(); return; }
+  const items = [];
+  Object.keys(academyData.batches).forEach(batchNum=>{
+    const batch = academyData.batches[batchNum];
+    batch.students.forEach(s=>{
+      const name = (s.name||'').toLowerCase();
+      const father = (s.fatherName||'').toLowerCase();
+      if(name.includes(q) || father.includes(q)){
+        items.push({ batch: batchNum, student: s });
+      }
+    });
+  });
+  lastSearchResults = { query:q, items };
+  view = 'search';
+  renderBody();
+}
+
+/* ======================= LOGIN ======================= */
+function openLogin(){
+  document.getElementById('modalSlot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this) closeLogin()">
+      <div class="login-card">
+        <h3>Admin Login</h3>
+        <input type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()">
+        <div class="login-error" id="loginError" style="display:none;">Incorrect password.</div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="closeLogin()">Cancel</button>
+          <button class="btn btn-brass" onclick="tryLogin()">Log In</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('pwInput').focus();
+}
+function closeLogin(){ document.getElementById('modalSlot').innerHTML=""; }
+function tryLogin(){
+  const val = document.getElementById('pwInput').value;
+  if(val === ADMIN_PASSWORD){
+    isAdmin = true;
+    closeLogin();
+    view = 'welcome';
+    renderShell();
+    showToast("Logged in as Admin");
+  }else{
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+function logout(){
+  isAdmin = false;
+  view = 'welcome';
+  currentBatch = null;
+  currentTermFilter = null;
+  renderShell();
+}
+
+/* ======================= INIT ======================= */
+async function init(){
+  document.getElementById('appBody').innerHTML = `<div class="main"><div class="empty-state">Loading academy records…</div></div>`;
+  await loadData();
+  renderShell();
+}
+init();
+</script>
+</body>
+</html>
